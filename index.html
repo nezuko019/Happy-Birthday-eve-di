@@ -1,0 +1,1672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+<title>Happy Birthday, Eve Di ✨</title>
+<style>
+/* ============================================================
+   TOKENS
+   ============================================================ */
+:root{
+  --ivory:#FBF7EF;
+  --cream:#F4EBDC;
+  --white:#FFFFFF;
+  --gold:#C9A468;
+  --gold-deep:#A9824A;
+  --gold-light:#E6CFA0;
+  --blush:#F3DFE1;
+  --ink:#4A3F33;
+  --ink-soft:#7A6B58;
+  --shadow: 0 10px 40px rgba(122, 94, 47, 0.14);
+  --shadow-soft: 0 4px 18px rgba(122, 94, 47, 0.10);
+  --serif: Georgia, 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Times New Roman', serif;
+  --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --ease: cubic-bezier(.22,.61,.36,1);
+}
+
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  min-height:100vh;
+  background:
+    radial-gradient(circle at 15% 10%, rgba(230,207,160,0.35), transparent 40%),
+    radial-gradient(circle at 85% 85%, rgba(243,223,225,0.4), transparent 45%),
+    linear-gradient(180deg, var(--ivory), var(--cream));
+  font-family: var(--sans);
+  color: var(--ink);
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+
+h1,h2,h3{font-family: var(--serif); font-weight:400; margin:0;}
+
+button{font-family:var(--sans);}
+
+.visually-hidden{
+  position:absolute; width:1px; height:1px; padding:0; margin:-1px;
+  overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0;
+}
+
+/* focus visibility for accessibility */
+button:focus-visible, .tap-target:focus-visible{
+  outline: 2px solid var(--gold-deep);
+  outline-offset: 3px;
+}
+
+/* ============================================================
+   LAYOUT / SCREENS
+   ============================================================ */
+#app{
+  position:relative;
+  min-height:100vh;
+  width:100%;
+}
+
+.screen{
+  min-height:100vh;
+  width:100%;
+  display:none;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding: 8vh 6vw 6vh;
+  position:relative;
+  text-align:center;
+}
+.screen.active{
+  display:flex;
+}
+.screen.fade-in{
+  animation: screenFadeIn 0.9s var(--ease) both;
+}
+@keyframes screenFadeIn{
+  from{ opacity:0; transform:translateY(14px); }
+  to{ opacity:1; transform:translateY(0); }
+}
+
+.eyebrow{
+  letter-spacing:0.14em;
+  text-transform:uppercase;
+  font-size:0.72rem;
+  color: var(--gold-deep);
+  margin-bottom:0.9rem;
+}
+
+.headline{
+  font-size: clamp(1.7rem, 5vw, 2.6rem);
+  color: var(--ink);
+  line-height:1.3;
+}
+
+.subline{
+  margin-top:0.9rem;
+  font-size: clamp(0.95rem, 2.6vw, 1.1rem);
+  color: var(--ink-soft);
+  max-width: 30rem;
+  line-height:1.6;
+}
+
+/* gold divider */
+.divider{
+  width:74px;
+  height:1px;
+  margin:1.6rem auto;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+/* ============================================================
+   BUTTONS
+   ============================================================ */
+.btn{
+  appearance:none;
+  border:1px solid var(--gold);
+  background: linear-gradient(180deg, #ffffff, var(--cream));
+  color: var(--gold-deep);
+  padding: 0.95rem 2.1rem;
+  border-radius: 999px;
+  font-size: 0.98rem;
+  letter-spacing:0.03em;
+  cursor:pointer;
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease), background 0.35s var(--ease);
+  min-height:48px;
+}
+.btn:hover{
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+  background: linear-gradient(180deg, #ffffff, var(--gold-light));
+}
+.btn:active{
+  transform: translateY(0);
+}
+.btn-primary{
+  background: linear-gradient(180deg, var(--gold-light), var(--gold));
+  color: #4a3416;
+  border-color: var(--gold-deep);
+}
+.btn-primary:hover{
+  background: linear-gradient(180deg, var(--gold), var(--gold-deep));
+}
+.btn[disabled]{
+  opacity:0.45;
+  cursor:not-allowed;
+  transform:none;
+}
+
+/* ============================================================
+   SPARKLES / PARTICLES (shared)
+   ============================================================ */
+.sparkle-field{
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  overflow:hidden;
+  z-index:0;
+}
+.sparkle{
+  position:absolute;
+  width:6px;
+  height:6px;
+  background: var(--gold);
+  clip-path: polygon(50% 0%, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0% 50%, 39% 39%);
+  opacity:0;
+  animation: sparklePulse 2.6s ease-in-out infinite;
+}
+@keyframes sparklePulse{
+  0%{ opacity:0; transform:scale(0.4) rotate(0deg); }
+  50%{ opacity:0.85; transform:scale(1) rotate(45deg); }
+  100%{ opacity:0; transform:scale(0.4) rotate(90deg); }
+}
+
+.burst-sparkle{
+  position:absolute;
+  width:8px;
+  height:8px;
+  background: var(--gold);
+  clip-path: polygon(50% 0%, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0% 50%, 39% 39%);
+  pointer-events:none;
+  animation: burstFly 1.1s ease-out forwards;
+  z-index:5;
+}
+@keyframes burstFly{
+  0%{ opacity:0; transform: translate(0,0) scale(0.3) rotate(0deg); }
+  15%{ opacity:1; }
+  100%{ opacity:0; transform: translate(var(--dx), var(--dy)) scale(1) rotate(120deg); }
+}
+
+/* ambient floating petals/leaves */
+.ambient-leaf{
+  position:absolute;
+  font-size: 14px;
+  opacity:0.5;
+  animation: leafFloat linear infinite;
+  pointer-events:none;
+  color: var(--gold);
+}
+@keyframes leafFloat{
+  0%{ transform: translateY(-5vh) translateX(0) rotate(0deg); opacity:0; }
+  10%{ opacity:0.5; }
+  90%{ opacity:0.5; }
+  100%{ transform: translateY(105vh) translateX(20px) rotate(180deg); opacity:0; }
+}
+
+/* corner floral flourish */
+.corner-flourish{
+  position:absolute;
+  width:64px;
+  height:64px;
+  pointer-events:none;
+  opacity:0.55;
+  z-index:1;
+}
+.corner-flourish svg{ width:100%; height:100%; }
+.corner-tl{ top:18px; left:18px; }
+.corner-br{ bottom:18px; right:18px; transform:rotate(180deg); }
+
+/* ============================================================
+   1. OPENING SCREEN
+   ============================================================ */
+#screen-opening .headline{ max-width: 22rem; }
+.opening-icon{
+  font-size:1.6rem;
+  margin-bottom:0.4rem;
+  color: var(--gold-deep);
+}
+
+/* ============================================================
+   3. MAIN GIFT BOX
+   ============================================================ */
+.gift-stage{
+  position:relative;
+  width: 220px;
+  height: 220px;
+  margin: 2.2rem auto 1.4rem;
+}
+.gift-box{
+  position:relative;
+  width:100%;
+  height:100%;
+  cursor:pointer;
+  border:none;
+  background:none;
+  padding:0;
+}
+.gift-box:focus-visible{ outline: 2px solid var(--gold-deep); outline-offset: 6px; border-radius: 10px; }
+
+.gb-base{
+  position:absolute;
+  left:10%;
+  bottom:6%;
+  width:80%;
+  height:52%;
+  background: linear-gradient(135deg, #F6ECDA, #EAD9B8);
+  border:1px solid var(--gold);
+  border-radius:6px;
+  box-shadow: var(--shadow);
+}
+.gb-base::before, .gb-base::after{ /* ribbon vertical */
+  content:"";
+  position:absolute;
+  top:0; bottom:0;
+  width:14%;
+  left:43%;
+  background: linear-gradient(180deg, var(--gold-light), var(--gold-deep));
+  opacity:0.9;
+}
+.gb-lid{
+  position:absolute;
+  left:4%;
+  top:20%;
+  width:92%;
+  height:26%;
+  background: linear-gradient(135deg, #F1E1BF, #E4CB9A);
+  border:1px solid var(--gold);
+  border-radius:8px;
+  box-shadow: var(--shadow-soft);
+  transform-origin: 50% 100%;
+  transition: transform 1.1s var(--ease), opacity 0.6s ease 0.5s;
+  z-index:3;
+}
+.gb-lid::before{ /* ribbon on lid */
+  content:"";
+  position:absolute;
+  top:0; bottom:0;
+  width:16%;
+  left:42%;
+  background: linear-gradient(180deg, var(--gold-light), var(--gold-deep));
+}
+.gb-bow{
+  position:absolute;
+  top:6%;
+  left:50%;
+  width:40px;
+  height:26px;
+  transform: translate(-50%, -60%);
+  z-index:4;
+  transition: transform 0.9s var(--ease), opacity 0.5s ease;
+}
+.gb-bow svg{ width:100%; height:100%; overflow:visible; }
+.gb-glow{
+  position:absolute;
+  left:50%; top:28%;
+  width:10px; height:10px;
+  transform:translate(-50%,-50%);
+  border-radius:50%;
+  background: radial-gradient(circle, rgba(233,204,140,0.95), rgba(233,204,140,0));
+  opacity:0;
+  transition: opacity 0.8s ease, width 0.8s ease, height 0.8s ease;
+  pointer-events:none;
+  z-index:2;
+}
+
+.gift-box.opened .gb-lid{
+  transform: translateY(-46px) rotate(-18deg);
+  opacity:0;
+}
+.gift-box.opened .gb-bow{
+  transform: translate(-120%, -140%) rotate(-25deg);
+  opacity:0;
+}
+.gift-box.opened .gb-glow{
+  opacity:1;
+  width:150px;
+  height:150px;
+}
+
+.gift-caption{
+  font-size:1.02rem;
+  color: var(--ink-soft);
+  margin-top:0.6rem;
+}
+
+/* ============================================================
+   4. MINI GIFT BOXES
+   ============================================================ */
+.mini-gifts-row{
+  display:flex;
+  gap: 1.6rem;
+  justify-content:center;
+  flex-wrap:wrap;
+  margin: 1.6rem 0 1rem;
+}
+.mini-gift{
+  width: 108px;
+}
+.mini-gift-btn{
+  position:relative;
+  width:100px;
+  height:100px;
+  border-radius:14px;
+  border:1px solid var(--gold);
+  background: linear-gradient(150deg, #F7EEDF, #EAD8B6);
+  box-shadow: var(--shadow-soft);
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:1.9rem;
+  transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease);
+  overflow:hidden;
+}
+.mini-gift-btn::before{ /* ribbon cross */
+  content:"";
+  position:absolute; inset:0;
+  background:
+    linear-gradient(90deg, transparent 44%, var(--gold) 44%, var(--gold) 56%, transparent 56%),
+    linear-gradient(0deg, transparent 44%, var(--gold) 44%, var(--gold) 56%, transparent 56%);
+  opacity:0.85;
+  transition: opacity 0.5s ease;
+}
+.mini-gift-btn .mg-emoji{
+  position:relative;
+  z-index:2;
+  transition: transform 0.6s var(--ease), opacity 0.5s ease;
+  transform: scale(0.4);
+  opacity:0;
+}
+.mini-gift-btn:hover{ transform: translateY(-3px); box-shadow: var(--shadow); }
+.mini-gift-btn.opened::before{ opacity:0; }
+.mini-gift-btn.opened .mg-emoji{ transform: scale(1); opacity:1; }
+.mini-gift-btn.opened{ background: linear-gradient(150deg, #FBF3E6, #F1E2C1); }
+
+.mini-gift-label{
+  margin-top:0.55rem;
+  font-size:0.82rem;
+  color: var(--ink-soft);
+}
+.mini-gift-check{
+  display:inline-block;
+  margin-left:4px;
+  color: var(--gold-deep);
+  opacity:0;
+  transition: opacity 0.4s ease;
+}
+.mini-gift.done .mini-gift-check{ opacity:1; }
+
+.gift-message-card{
+  max-width: 24rem;
+  margin: 1.2rem auto 0;
+  padding: 1.1rem 1.4rem;
+  background: var(--white);
+  border:1px solid var(--gold-light);
+  border-radius:14px;
+  box-shadow: var(--shadow-soft);
+  font-size:0.98rem;
+  color: var(--ink);
+  line-height:1.6;
+  animation: cardPop 0.5s var(--ease);
+}
+@keyframes cardPop{
+  from{ opacity:0; transform: translateY(8px) scale(0.98); }
+  to{ opacity:1; transform: translateY(0) scale(1); }
+}
+
+.progress-note{
+  margin-top:1.6rem;
+  font-size:0.9rem;
+  color: var(--gold-deep);
+  min-height:1.4em;
+}
+
+/* ============================================================
+   5. ENVELOPES
+   ============================================================ */
+.envelopes-row{
+  display:flex;
+  gap:1.4rem;
+  flex-wrap:wrap;
+  justify-content:center;
+  margin: 1.8rem 0;
+}
+.envelope-wrap{
+  width: 190px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+.envelope{
+  position:relative;
+  width: 170px;
+  height: 112px;
+  cursor:pointer;
+  border:none;
+  padding:0;
+  background:none;
+}
+.env-body{
+  position:absolute;
+  inset:0;
+  background: linear-gradient(160deg, #FBF4E8, #F0DFBC);
+  border:1px solid var(--gold);
+  border-radius:8px;
+  box-shadow: var(--shadow-soft);
+  overflow:hidden;
+}
+.env-flap{
+  position:absolute;
+  top:0; left:0; right:0;
+  height:0;
+  border-left: 85px solid transparent;
+  border-right: 85px solid transparent;
+  border-top: 60px solid var(--gold-light);
+  transform-origin: top center;
+  transition: transform 0.8s var(--ease);
+  z-index:3;
+}
+.env-seal{
+  position:absolute;
+  top: 46px;
+  left:50%;
+  transform: translate(-50%, -50%);
+  width:26px;
+  height:26px;
+  border-radius:50%;
+  background: radial-gradient(circle at 35% 30%, var(--gold-light), var(--gold-deep));
+  box-shadow: 0 2px 6px rgba(122,94,47,0.35);
+  z-index:4;
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+.envelope.opened .env-flap{
+  transform: rotateX(180deg);
+}
+.envelope.opened .env-seal{
+  opacity:0;
+  transform: translate(-50%,-50%) scale(0.4);
+}
+.env-letter{
+  position:absolute;
+  left:8%;
+  bottom:8%;
+  width:84%;
+  height:70%;
+  background: var(--white);
+  border:1px solid var(--gold-light);
+  border-radius:4px;
+  transform: translateY(0);
+  transition: transform 0.7s var(--ease) 0.15s;
+  z-index:2;
+}
+.envelope.opened .env-letter{
+  transform: translateY(-46px);
+}
+
+/* ============================================================
+   5. FLIP CARDS (Open When... notes)
+   ============================================================ */
+.flip-card-wrap{
+  width: 172px;
+  height: 220px;
+  perspective: 1400px;
+}
+.flip-card{
+  width:100%;
+  height:100%;
+  border:none;
+  background:none;
+  padding:0;
+  cursor:pointer;
+}
+.flip-card-inner{
+  position:relative;
+  width:100%;
+  height:100%;
+  transition: transform 0.85s var(--ease);
+  transform-style: preserve-3d;
+}
+.flip-card.flipped .flip-card-inner{
+  transform: rotateY(180deg);
+}
+.flip-face{
+  position:absolute;
+  inset:0;
+  backface-visibility:hidden;
+  -webkit-backface-visibility:hidden;
+  border:1px solid var(--gold);
+  border-radius:14px;
+  box-shadow: var(--shadow-soft);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding: 1.1rem 0.9rem;
+}
+.flip-front{
+  background: linear-gradient(160deg, #FBF4E8, #F0DFBC);
+}
+.flip-back{
+  background: var(--white);
+  background-image: linear-gradient(180deg, rgba(233,204,140,0.07), transparent 25%);
+  transform: rotateY(180deg);
+  align-items:stretch;
+  justify-content:flex-start;
+  overflow-y:auto;
+  text-align:left;
+}
+.flip-back::before, .flip-back::after{
+  content:"";
+  position:absolute;
+  width:16px; height:16px;
+  border-top:1.5px solid var(--gold);
+  border-left:1.5px solid var(--gold);
+  top:7px; left:7px;
+}
+.flip-back::after{
+  top:auto; left:auto; bottom:7px; right:7px;
+  border-top:none; border-left:none;
+  border-bottom:1.5px solid var(--gold);
+  border-right:1.5px solid var(--gold);
+}
+
+.mini-env-visual{
+  position:relative;
+  width:74px;
+  height:52px;
+  margin-bottom:0.9rem;
+}
+.mev-body{
+  position:absolute;
+  inset:0;
+  background: linear-gradient(160deg, #FBF4E8, #EAD8B6);
+  border:1px solid var(--gold);
+  border-radius:4px;
+}
+.mev-flap{
+  position:absolute;
+  top:0; left:0; right:0;
+  height:0;
+  border-left: 37px solid transparent;
+  border-right: 37px solid transparent;
+  border-top: 26px solid var(--gold-light);
+}
+.mev-seal{
+  position:absolute;
+  top:20px;
+  left:50%;
+  transform: translate(-50%,-50%);
+  width:12px;
+  height:12px;
+  border-radius:50%;
+  background: radial-gradient(circle at 35% 30%, var(--gold-light), var(--gold-deep));
+  box-shadow: 0 1px 3px rgba(122,94,47,0.35);
+}
+
+.flip-front-label{
+  font-size:0.85rem;
+  color: var(--ink-soft);
+  line-height:1.45;
+  text-align:center;
+}
+
+.flip-note-text{
+  font-family: var(--serif);
+  font-size:0.92rem;
+  line-height:1.7;
+  color: var(--ink);
+  padding: 0.3rem 0.15rem;
+}
+
+.flip-hint{
+  margin-top:1.1rem;
+  font-size:0.85rem;
+  color: var(--ink-soft);
+}
+
+/* ============================================================
+   6. STAR JAR
+   ============================================================ */
+.jar-stage{
+  position:relative;
+  width: 190px;
+  height: 230px;
+  margin: 1.6rem auto;
+}
+.jar-btn{
+  position:relative;
+  width:100%;
+  height:100%;
+  border:none;
+  background:none;
+  cursor:pointer;
+  padding:0;
+}
+.jar-glass{
+  position:absolute;
+  left:15%;
+  top:14%;
+  width:70%;
+  height:78%;
+  border:2px solid rgba(201,164,104,0.55);
+  border-top:none;
+  border-radius: 0 0 26px 26px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.15), rgba(233,204,140,0.14));
+  box-shadow: var(--shadow-soft), inset 0 0 24px rgba(233,204,140,0.25);
+  overflow:hidden;
+}
+.jar-lid{
+  position:absolute;
+  left:22%;
+  top:4%;
+  width:56%;
+  height:14%;
+  background: linear-gradient(180deg, var(--gold-light), var(--gold-deep));
+  border-radius:6px;
+  box-shadow: var(--shadow-soft);
+}
+.jar-star{
+  position:absolute;
+  font-size:1.05rem;
+  color: var(--gold-deep);
+  opacity:0.9;
+}
+.jar-glow{
+  position:absolute;
+  left:50%; top:55%;
+  width:0; height:0;
+  transform:translate(-50%,-50%);
+  border-radius:50%;
+  background: radial-gradient(circle, rgba(233,204,140,0.6), rgba(233,204,140,0));
+  transition: width 0.5s ease, height 0.5s ease;
+  pointer-events:none;
+}
+.jar-btn:hover .jar-glow{ width:120%; height:60%; }
+
+.jar-caption{
+  margin-top:0.7rem;
+  font-size:0.92rem;
+  color: var(--ink-soft);
+}
+
+.jar-message{
+  max-width: 22rem;
+  margin: 1rem auto 0;
+  padding: 1rem 1.3rem;
+  background: var(--white);
+  border:1px solid var(--gold-light);
+  border-radius:14px;
+  box-shadow: var(--shadow-soft);
+  font-size:1rem;
+  min-height: 1.6em;
+  line-height:1.6;
+}
+.jar-message.pop{
+  animation: cardPop 0.45s var(--ease);
+}
+
+.floating-star{
+  position:absolute;
+  pointer-events:none;
+  color: var(--gold);
+  font-size:1rem;
+  animation: starFloatUp 1.4s ease-out forwards;
+  z-index:5;
+}
+@keyframes starFloatUp{
+  0%{ opacity:0; transform: translateY(0) scale(0.6); }
+  20%{ opacity:1; }
+  100%{ opacity:0; transform: translateY(-90px) scale(1.1); }
+}
+
+/* ============================================================
+   7. GOLDEN KEY
+   ============================================================ */
+.key-stage{
+  position:relative;
+  width:140px;
+  height:140px;
+  margin: 1.8rem auto;
+}
+.key-icon{
+  font-size:3.6rem;
+  display:inline-block;
+  transition: transform 1.1s var(--ease);
+  filter: drop-shadow(0 4px 10px rgba(169,130,74,0.35));
+}
+.key-icon.turning{
+  animation: keyTurn 1.1s var(--ease);
+}
+@keyframes keyTurn{
+  0%{ transform: rotate(0deg); }
+  60%{ transform: rotate(200deg); }
+  100%{ transform: rotate(180deg) scale(1.08); }
+}
+.key-glow-ring{
+  position:absolute;
+  inset:0;
+  border-radius:50%;
+  box-shadow: 0 0 0 0 rgba(233,204,140,0);
+  transition: box-shadow 0.8s ease;
+}
+.key-stage.unlocked .key-glow-ring{
+  box-shadow: 0 0 40px 6px rgba(233,204,140,0.55);
+}
+
+/* ============================================================
+   8. CAKE
+   ============================================================ */
+.cake-stage{
+  position:relative;
+  width: 260px;
+  height: 220px;
+  margin: 1.6rem auto 0.6rem;
+}
+.cake-tier{
+  position:absolute;
+  left:50%;
+  transform:translateX(-50%);
+  border-radius:10px;
+  border:1px solid var(--gold);
+  box-shadow: var(--shadow-soft);
+}
+.tier-bottom{
+  bottom:0;
+  width:220px;
+  height:70px;
+  background: linear-gradient(180deg, #FBF3E4, #EFDCB6);
+}
+.tier-bottom::before{
+  content:"";
+  position:absolute;
+  top:-6px; left:0; right:0;
+  height:14px;
+  background: repeating-linear-gradient(90deg, var(--gold-light) 0 10px, transparent 10px 20px);
+  opacity:0.7;
+  border-radius:10px;
+}
+.tier-top{
+  bottom:64px;
+  width:150px;
+  height:56px;
+  background: linear-gradient(180deg, #FDF7EC, #F1E2C1);
+}
+.tier-top::before{
+  content:"";
+  position:absolute;
+  top:-6px; left:0; right:0;
+  height:12px;
+  background: repeating-linear-gradient(90deg, var(--gold) 0 8px, transparent 8px 16px);
+  opacity:0.6;
+  border-radius:10px;
+}
+.candles{
+  position:absolute;
+  bottom: 116px;
+  left:50%;
+  transform:translateX(-50%);
+  display:flex;
+  gap: 18px;
+}
+.candle{
+  position:relative;
+  width:6px;
+  height:34px;
+  background: linear-gradient(180deg, var(--gold-light), var(--gold));
+  border-radius:2px;
+  cursor:pointer;
+  border:none;
+  padding:0;
+  outline-offset: 6px;
+}
+.flame{
+  position:absolute;
+  top:-16px;
+  left:50%;
+  transform:translateX(-50%);
+  width:10px;
+  height:16px;
+  background: radial-gradient(circle at 50% 70%, #FFE7A8, #E8A94B 70%, transparent 100%);
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  animation: flameFlicker 1.4s ease-in-out infinite;
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+@keyframes flameFlicker{
+  0%,100%{ transform: translateX(-50%) scale(1) rotate(-2deg); }
+  50%{ transform: translateX(-50%) scale(1.08) rotate(2deg); }
+}
+.candle.blown .flame{
+  opacity:0;
+  transform: translateX(-50%) scale(0.2);
+}
+.candle.blown::after{
+  content:"";
+  position:absolute;
+  top:-14px;
+  left:50%;
+  transform:translateX(-50%);
+  width:3px;
+  height:8px;
+  background: rgba(150,150,150,0.5);
+  border-radius:2px;
+  filter: blur(1.5px);
+  animation: smokeRise 1.2s ease-out forwards;
+}
+@keyframes smokeRise{
+  0%{ opacity:0.6; transform: translate(-50%,0) scale(1); }
+  100%{ opacity:0; transform: translate(-50%,-16px) scale(1.6); }
+}
+
+.cake-caption{
+  margin-top:0.6rem;
+  font-size:0.95rem;
+  color: var(--ink-soft);
+}
+
+.confetti-piece{
+  position:absolute;
+  width:7px;
+  height:11px;
+  top:-10px;
+  border-radius:1px;
+  animation: confettiFall linear forwards;
+  z-index:6;
+}
+@keyframes confettiFall{
+  0%{ opacity:1; transform: translateY(0) rotate(0deg); }
+  100%{ opacity:0.9; transform: translateY(220px) rotate(280deg); }
+}
+
+/* ============================================================
+   9/10. FINAL ENVELOPE + LETTER CARD
+   ============================================================ */
+.final-letter-card{
+  position:relative;
+  max-width: 34rem;
+  width:100%;
+  margin: 1.6rem auto 0;
+  padding: 2.1rem 1.8rem;
+  background: var(--white);
+  background-image:
+    linear-gradient(180deg, rgba(233,204,140,0.06), transparent 20%);
+  border: 1px solid var(--gold);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  text-align:left;
+  max-height: 72vh;
+  overflow-y:auto;
+  animation: letterRise 0.9s var(--ease);
+}
+@keyframes letterRise{
+  from{ opacity:0; transform: translateY(28px); }
+  to{ opacity:1; transform: translateY(0); }
+}
+.final-letter-card::before, .final-letter-card::after{
+  content:"";
+  position:absolute;
+  width:34px; height:34px;
+  border-top:1.5px solid var(--gold);
+  border-left:1.5px solid var(--gold);
+  top:10px; left:10px;
+}
+.final-letter-card::after{
+  top:auto; left:auto; bottom:10px; right:10px;
+  border-top:none; border-left:none;
+  border-bottom:1.5px solid var(--gold);
+  border-right:1.5px solid var(--gold);
+}
+.letter-title{
+  font-size: clamp(1.35rem, 4vw, 1.7rem);
+  text-align:center;
+  color: var(--ink);
+  margin-bottom: 1.1rem;
+}
+.letter-body{
+  font-size: 1rem;
+  line-height:1.85;
+  color: var(--ink);
+  white-space:pre-line;
+}
+.letter-divider{
+  width:60px;
+  height:1px;
+  margin: 1.4rem auto;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+.letter-signoff{
+  text-align:center;
+  font-family: var(--serif);
+  font-size:1.05rem;
+  color: var(--gold-deep);
+}
+
+/* ============================================================
+   11. FINAL SCREEN
+   ============================================================ */
+.final-particles{
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  overflow:hidden;
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 420px){
+  .gift-stage{ width:190px; height:190px; }
+  .mini-gift-btn{ width:86px; height:86px; font-size:1.6rem; }
+  .mini-gift{ width:92px; }
+  .envelope{ width:150px; height:98px; }
+  .env-flap{ border-left-width:75px; border-right-width:75px; border-top-width:52px; }
+  .flip-card-wrap{ width:148px; height:196px; }
+  .jar-stage{ width:160px; height:196px; }
+  .cake-stage{ width:220px; height:196px; transform: scale(0.92); }
+  .final-letter-card{ padding:1.6rem 1.2rem; }
+}
+
+@media (min-width: 860px){
+  .screen{ padding: 6vh 8vw; }
+  .headline{ font-size: clamp(2rem, 3.4vw, 2.9rem); }
+}
+
+/* reduced motion */
+@media (prefers-reduced-motion: reduce){
+  *{
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior:auto !important;
+  }
+}
+</style>
+</head>
+<body>
+
+<div id="app">
+
+  <!-- ============================================================
+       1. OPENING SCREEN
+       ============================================================ -->
+  <section class="screen active" id="screen-opening">
+    <div class="sparkle-field" aria-hidden="true" id="opening-sparkles"></div>
+    <div class="opening-icon" aria-hidden="true">✨</div>
+    <h1 class="headline">Someone special has a little surprise for you… ✨</h1>
+    <div class="divider"></div>
+    <button class="btn btn-primary tap-target" id="btn-open-surprise">Open the Surprise ✨</button>
+  </section>
+
+  <!-- ============================================================
+       2. BIRTHDAY INTRO
+       ============================================================ -->
+  <section class="screen" id="screen-intro">
+    <div class="corner-flourish corner-tl" aria-hidden="true">
+      <svg viewBox="0 0 64 64"><path d="M4 4 C 20 4, 30 14, 30 30 M4 4 C 4 20, 14 30, 30 30" fill="none" stroke="#C9A468" stroke-width="1.4"/><circle cx="30" cy="30" r="2.4" fill="#C9A468"/></svg>
+    </div>
+    <p class="eyebrow">for you</p>
+    <h1 class="headline">Happy Birthday, Eve Di ✨</h1>
+    <p class="subline">A little something made just for you 🤍</p>
+    <div class="divider"></div>
+    <button class="btn btn-primary tap-target" id="btn-to-gift">Continue 🤍</button>
+  </section>
+
+  <!-- ============================================================
+       3. MAIN GIFT BOX
+       ============================================================ -->
+  <section class="screen" id="screen-main-gift">
+    <p class="eyebrow">a little surprise for you</p>
+    <h2 class="headline">A gift, just for you 🎁</h2>
+    <div class="gift-stage">
+      <button class="gift-box tap-target" id="main-gift-box" aria-label="Open the gift box">
+        <span class="gb-glow" aria-hidden="true"></span>
+        <span class="gb-base" aria-hidden="true"></span>
+        <span class="gb-lid" aria-hidden="true"></span>
+        <span class="gb-bow" aria-hidden="true">
+          <svg viewBox="0 0 40 26"><path d="M20 13 C 10 -2, -4 4, 8 13 C -4 22, 10 28, 20 13 Z" fill="#C9A468"/><path d="M20 13 C 30 -2, 44 4, 32 13 C 44 22, 30 28, 20 13 Z" fill="#C9A468"/><circle cx="20" cy="13" r="4" fill="#A9824A"/></svg>
+        </span>
+      </button>
+    </div>
+    <p class="gift-caption" id="main-gift-caption">Tap the box to open it</p>
+  </section>
+
+  <!-- ============================================================
+       4. THREE MINI GIFT BOXES
+       ============================================================ -->
+  <section class="screen" id="screen-mini-gifts">
+    <p class="eyebrow">inside the box</p>
+    <h2 class="headline">Three little surprises</h2>
+    <p class="subline">Open them in any order you like</p>
+
+    <div class="mini-gifts-row">
+      <div class="mini-gift" id="mini-gift-teddy-wrap">
+        <button class="mini-gift-btn tap-target" data-gift="teddy" aria-label="Open the first little gift">
+          <span class="mg-emoji">🧸</span>
+        </button>
+        <div class="mini-gift-label">Gift One<span class="mini-gift-check" aria-hidden="true"> ✓</span></div>
+      </div>
+      <div class="mini-gift" id="mini-gift-flower-wrap">
+        <button class="mini-gift-btn tap-target" data-gift="flower" aria-label="Open the second little gift">
+          <span class="mg-emoji">🌷</span>
+        </button>
+        <div class="mini-gift-label">Gift Two<span class="mini-gift-check" aria-hidden="true"> ✓</span></div>
+      </div>
+      <div class="mini-gift" id="mini-gift-heart-wrap">
+        <button class="mini-gift-btn tap-target" data-gift="heart" aria-label="Open the third little gift">
+          <span class="mg-emoji">💖</span>
+        </button>
+        <div class="mini-gift-label">Gift Three<span class="mini-gift-check" aria-hidden="true"> ✓</span></div>
+      </div>
+    </div>
+
+    <div id="mini-gift-message-area" aria-live="polite"></div>
+
+    <p class="progress-note" id="mini-gift-progress"></p>
+    <button class="btn btn-primary tap-target" id="btn-to-envelopes" style="display:none; margin-top:0.6rem;">Continue 🤍</button>
+  </section>
+
+  <!-- ============================================================
+       5. OPEN WHEN ENVELOPES
+       ============================================================ -->
+  <section class="screen" id="screen-envelopes">
+    <p class="eyebrow">a few little notes</p>
+    <h2 class="headline">A Few Little Notes For You 💌</h2>
+    <p class="subline">Open whichever one you want…</p>
+
+    <div class="envelopes-row">
+      <div class="flip-card-wrap">
+        <button class="flip-card tap-target" data-envelope="smile" aria-label="Open when you need a smile — tap to flip the card">
+          <div class="flip-card-inner">
+            <div class="flip-face flip-front">
+              <div class="mini-env-visual" aria-hidden="true">
+                <span class="mev-body"></span>
+                <span class="mev-flap"></span>
+                <span class="mev-seal"></span>
+              </div>
+              <div class="flip-front-label">Open when you need a smile 😊</div>
+            </div>
+            <div class="flip-face flip-back">
+              <div class="flip-note-text" data-note="smile"></div>
+            </div>
+          </div>
+        </button>
+      </div>
+      <div class="flip-card-wrap">
+        <button class="flip-card tap-target" data-envelope="sad" aria-label="Open when you feel sad — tap to flip the card">
+          <div class="flip-card-inner">
+            <div class="flip-face flip-front">
+              <div class="mini-env-visual" aria-hidden="true">
+                <span class="mev-body"></span>
+                <span class="mev-flap"></span>
+                <span class="mev-seal"></span>
+              </div>
+              <div class="flip-front-label">Open when you feel sad 🤍</div>
+            </div>
+            <div class="flip-face flip-back">
+              <div class="flip-note-text" data-note="sad"></div>
+            </div>
+          </div>
+        </button>
+      </div>
+      <div class="flip-card-wrap">
+        <button class="flip-card tap-target" data-envelope="special" aria-label="Open when you want to know how special you are — tap to flip the card">
+          <div class="flip-card-inner">
+            <div class="flip-face flip-front">
+              <div class="mini-env-visual" aria-hidden="true">
+                <span class="mev-body"></span>
+                <span class="mev-flap"></span>
+                <span class="mev-seal"></span>
+              </div>
+              <div class="flip-front-label">Open when you want to know how special you are ✨</div>
+            </div>
+            <div class="flip-face flip-back">
+              <div class="flip-note-text" data-note="special"></div>
+            </div>
+          </div>
+        </button>
+      </div>
+    </div>
+    <p class="flip-hint">Tap a card to flip it over</p>
+
+    <button class="btn btn-primary tap-target" id="btn-to-jar" style="display:none; margin-top:1.2rem;">Continue 🤍</button>
+  </section>
+
+  <!-- ============================================================
+       6. GOLDEN STAR JAR
+       ============================================================ -->
+  <section class="screen" id="screen-jar">
+    <p class="eyebrow">make a little wish</p>
+    <h2 class="headline">A Little Jar of Wishes ✨</h2>
+    <p class="subline">Pick a little star…</p>
+
+    <div class="jar-stage">
+      <button class="jar-btn tap-target" id="jar-button" aria-label="Tap the jar for a wish">
+        <span class="jar-glow" aria-hidden="true"></span>
+        <span class="jar-lid" aria-hidden="true"></span>
+        <span class="jar-glass" aria-hidden="true" id="jar-glass">
+          <span class="jar-star" style="left:20%; top:60%;">⭐</span>
+          <span class="jar-star" style="left:45%; top:75%;">⭐</span>
+          <span class="jar-star" style="left:65%; top:55%;">⭐</span>
+          <span class="jar-star" style="left:30%; top:40%;">⭐</span>
+          <span class="jar-star" style="left:55%; top:30%;">⭐</span>
+        </span>
+      </button>
+    </div>
+    <p class="jar-caption">Tap the jar as many times as you like</p>
+    <div class="jar-message" id="jar-message" aria-live="polite">Tap to receive a little wish ✨</div>
+
+    <button class="btn btn-primary tap-target" id="btn-to-key" style="margin-top:1.6rem;">Continue 🤍</button>
+  </section>
+
+  <!-- ============================================================
+       7. GOLDEN KEY
+       ============================================================ -->
+  <section class="screen" id="screen-key">
+    <p class="subline" style="margin-top:0;">There's still one last surprise… ✨</p>
+    <div class="key-stage" id="key-stage">
+      <span class="key-glow-ring" aria-hidden="true"></span>
+      <span class="key-icon" id="key-icon" aria-hidden="true">🗝️</span>
+    </div>
+    <button class="btn btn-primary tap-target" id="btn-unlock-key">Unlock it 🗝️</button>
+  </section>
+
+  <!-- ============================================================
+       8. BIRTHDAY CAKE
+       ============================================================ -->
+  <section class="screen" id="screen-cake">
+    <p class="eyebrow">make a wish</p>
+    <h2 class="headline" id="cake-headline">Make a wish and tap the candles ✨</h2>
+
+    <div class="cake-stage" id="cake-stage">
+      <span class="candles" id="candles-row">
+        <button class="candle tap-target" data-candle="1" aria-label="Blow out candle 1"><span class="flame" aria-hidden="true"></span></button>
+        <button class="candle tap-target" data-candle="2" aria-label="Blow out candle 2"><span class="flame" aria-hidden="true"></span></button>
+        <button class="candle tap-target" data-candle="3" aria-label="Blow out candle 3"><span class="flame" aria-hidden="true"></span></button>
+        <button class="candle tap-target" data-candle="4" aria-label="Blow out candle 4"><span class="flame" aria-hidden="true"></span></button>
+        <button class="candle tap-target" data-candle="5" aria-label="Blow out candle 5"><span class="flame" aria-hidden="true"></span></button>
+      </span>
+      <span class="cake-tier tier-top" aria-hidden="true"></span>
+      <span class="cake-tier tier-bottom" aria-hidden="true"></span>
+    </div>
+
+    <div id="cake-message-area">
+      <p class="cake-caption" id="cake-caption">Tap each candle to blow it out</p>
+    </div>
+
+    <button class="btn btn-primary tap-target" id="btn-to-final-envelope" style="display:none; margin-top:1.2rem;">One last thing… 💌</button>
+  </section>
+
+  <!-- ============================================================
+       9. FINAL ENVELOPE
+       ============================================================ -->
+  <section class="screen" id="screen-final-envelope">
+    <p class="subline" style="margin-top:0;">One last thing I wanted to tell you… 🤍</p>
+    <div class="envelope-wrap" style="margin:1.6rem auto 0;">
+      <button class="envelope tap-target" id="final-envelope" aria-label="Open the final letter">
+        <span class="env-letter" aria-hidden="true"></span>
+        <span class="env-body" aria-hidden="true"></span>
+        <span class="env-seal" aria-hidden="true"></span>
+        <span class="env-flap" aria-hidden="true"></span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       10. FINAL BIRTHDAY LETTER CARD
+       ============================================================ -->
+  <section class="screen" id="screen-final-letter">
+    <div class="final-letter-card">
+      <h2 class="letter-title">Happy Birthday, My Dear Eve Di! 🎂✨</h2>
+      <div class="letter-body">Happy Birthday, my dear Eve Di! 💖🎀
+
+I hope this birthday turns out to be one of the best birthdays ever for you, filled with happiness, beautiful moments, and lots of smiles. 🥹✨
+
+Yeh zyada kuch toh nahi hai, bas meri taraf se ek chhota sa present hai 🎁💝 But I really hope aapko yeh little surprise pasand aaye. 🫶🏻
+
+And I’m really sorry for the late birthday wish 😭💗 I hope you’ll forgive me. 🥺
+
+I just want to say thank youuu so much. 💖 Us din jab main kaafi sad thi, aapne mujhe itna samjha aur patiently meri baat suni. 🫂 Aap hamesha meri help karti ho aur whenever I need someone, you’re always so understanding. 🌷✨ I genuinely appreciate that more than I can explain. 💕
+
+I hope aap hamesha happy raho, smile karti raho, aur aapki life mein hamesha beautiful moments aur happiness rahe. 🌸🤍
+
+May God bless you and give you everything that makes your heart happy. 🕊️✨
+
+And in the end…
+
+Once again, Happiest Birthday to you, my cutie dii! 🎂💖
+
+Stay happy, stay blessed, and keep smiling always! 🥹🌷💝</div>
+      <div class="letter-divider" aria-hidden="true"></div>
+      <p class="letter-signoff">With lots of love 💖✨</p>
+    </div>
+    <button class="btn btn-primary tap-target" id="btn-to-final-screen" style="margin-top:1.6rem;">Continue ✨</button>
+  </section>
+
+  <!-- ============================================================
+       11. FINAL SCREEN
+       ============================================================ -->
+  <section class="screen" id="screen-final">
+    <div class="final-particles" aria-hidden="true" id="final-particles"></div>
+    <p class="eyebrow">once again</p>
+    <h1 class="headline">Happiest Birthday, Eve Di! 🎂✨</h1>
+    <p class="subline">May your year ahead be filled with happiness, peace, beautiful moments and lots of reasons to smile. 🤍</p>
+    <div class="divider"></div>
+    <button class="btn tap-target" id="btn-replay">Replay the Surprise ↻</button>
+  </section>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ============================================================
+     UTILITIES
+     ============================================================ */
+  var prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function $(sel, ctx){ return (ctx || document).querySelector(sel); }
+  function $all(sel, ctx){ return Array.prototype.slice.call((ctx || document).querySelectorAll(sel)); }
+
+  var screens = $all('.screen');
+
+  function goToScreen(id){
+    screens.forEach(function(s){
+      s.classList.remove('active', 'fade-in');
+    });
+    var target = document.getElementById(id);
+    if(target){
+      target.classList.add('active');
+      // force reflow so animation restarts
+      void target.offsetWidth;
+      target.classList.add('fade-in');
+      target.scrollTop = 0;
+      window.scrollTo(0,0);
+      // move focus for accessibility
+      target.setAttribute('tabindex','-1');
+      target.focus({preventScroll:true});
+    }
+  }
+
+  /* ============================================================
+     AMBIENT SPARKLES ON OPENING SCREEN
+     ============================================================ */
+  function spawnAmbientSparkles(container, count){
+    if(!container) return;
+    container.innerHTML = '';
+    if(prefersReducedMotion) return;
+    for(var i=0;i<count;i++){
+      var sp = document.createElement('span');
+      sp.className = 'sparkle';
+      sp.style.left = (Math.random()*100) + '%';
+      sp.style.top = (Math.random()*100) + '%';
+      sp.style.animationDelay = (Math.random()*2.6) + 's';
+      container.appendChild(sp);
+    }
+  }
+  spawnAmbientSparkles(document.getElementById('opening-sparkles'), 14);
+
+  /* burst sparkles at a point (e.g. gift opening) */
+  function burstSparklesAt(container, x, y, count){
+    if(!container || prefersReducedMotion) return;
+    for(var i=0;i<count;i++){
+      var sp = document.createElement('span');
+      sp.className = 'burst-sparkle';
+      var angle = Math.random()*Math.PI*2;
+      var dist = 40 + Math.random()*70;
+      sp.style.setProperty('--dx', (Math.cos(angle)*dist)+'px');
+      sp.style.setProperty('--dy', (Math.sin(angle)*dist)+'px');
+      sp.style.left = x + 'px';
+      sp.style.top = y + 'px';
+      container.appendChild(sp);
+      (function(el){
+        setTimeout(function(){ el.remove(); }, 1200);
+      })(sp);
+    }
+  }
+
+  /* ============================================================
+     1 -> 2 : OPEN THE SURPRISE
+     ============================================================ */
+  $('#btn-open-surprise').addEventListener('click', function(){
+    goToScreen('screen-intro');
+  });
+
+  /* ============================================================
+     2 -> 3
+     ============================================================ */
+  $('#btn-to-gift').addEventListener('click', function(){
+    goToScreen('screen-main-gift');
+  });
+
+  /* ============================================================
+     3. MAIN GIFT BOX
+     ============================================================ */
+  var mainGiftBox = $('#main-gift-box');
+  var mainGiftOpened = false;
+  mainGiftBox.addEventListener('click', function(e){
+    if(mainGiftOpened) return;
+    mainGiftOpened = true;
+    mainGiftBox.classList.add('opened');
+    $('#main-gift-caption').textContent = 'Look what was inside… ✨';
+
+    var rect = mainGiftBox.getBoundingClientRect();
+    burstSparklesAt(document.getElementById('screen-main-gift'),
+      rect.left + rect.width/2, rect.top + rect.height*0.35, 10);
+
+    setTimeout(function(){
+      goToScreen('screen-mini-gifts');
+    }, 1300);
+  });
+
+  /* ============================================================
+     4. MINI GIFTS
+     ============================================================ */
+  var miniGiftData = {
+    teddy: "A tiny teddy, just because you deserve something cute. 🧸🤍",
+    flower: "A little flower for someone who brings a little more happiness into the world. 🌷✨",
+    heart: "A little reminder that you are genuinely special. 💖"
+  };
+  var miniGiftOpenedState = { teddy:false, flower:false, heart:false };
+
+  function updateMiniGiftProgress(){
+    var openedCount = Object.keys(miniGiftOpenedState).filter(function(k){ return miniGiftOpenedState[k]; }).length;
+    var progressEl = $('#mini-gift-progress');
+    var continueBtn = $('#btn-to-envelopes');
+    if(openedCount === 3){
+      progressEl.textContent = 'You found all three surprises. ✨';
+      continueBtn.style.display = 'inline-block';
+    } else {
+      progressEl.textContent = openedCount > 0 ? (openedCount + ' of 3 surprises opened') : '';
+      continueBtn.style.display = 'none';
+    }
+  }
+
+  $all('.mini-gift-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var key = btn.getAttribute('data-gift');
+      var wrap = document.getElementById('mini-gift-' + key + '-wrap');
+      var wasOpen = miniGiftOpenedState[key];
+
+      if(!wasOpen){
+        btn.classList.add('opened');
+        wrap.classList.add('done');
+        miniGiftOpenedState[key] = true;
+        var rect = btn.getBoundingClientRect();
+        burstSparklesAt(document.getElementById('screen-mini-gifts'),
+          rect.left + rect.width/2, rect.top + rect.height/2, 6);
+        updateMiniGiftProgress();
+      }
+
+      // always show / re-show its message
+      var area = $('#mini-gift-message-area');
+      area.innerHTML = '';
+      var card = document.createElement('div');
+      card.className = 'gift-message-card';
+      card.textContent = miniGiftData[key];
+      area.appendChild(card);
+    });
+  });
+
+  $('#btn-to-envelopes').addEventListener('click', function(){
+    goToScreen('screen-envelopes');
+  });
+
+  /* ============================================================
+     5. ENVELOPES
+     ============================================================ */
+  var envelopeData = {
+    smile: "I hope this gives you even the tiniest reason to smile today. You deserve lots and lots of happy moments. 😊🤍",
+    sad: "Whatever kind of day it is, I hope tomorrow brings something a little brighter. Take care of yourself and keep smiling. 🌷🤍",
+    special: "You are genuinely kind, understanding and always ready to help. Never forget how much your presence can mean to someone. ✨💖"
+  };
+  var envelopeOpenedState = { smile:false, sad:false, special:false };
+
+  function checkEnvelopesDone(){
+    var allOpen = Object.keys(envelopeOpenedState).every(function(k){ return envelopeOpenedState[k]; });
+    $('#btn-to-jar').style.display = allOpen ? 'inline-block' : 'none';
+  }
+
+  $all('.flip-card[data-envelope]').forEach(function(card){
+    card.addEventListener('click', function(){
+      var key = card.getAttribute('data-envelope');
+
+      if(!envelopeOpenedState[key]){
+        envelopeOpenedState[key] = true;
+        var noteEl = card.querySelector('.flip-note-text[data-note="' + key + '"]');
+        if(noteEl && !noteEl.textContent){
+          noteEl.textContent = envelopeData[key];
+        }
+        checkEnvelopesDone();
+      }
+      card.classList.toggle('flipped');
+    });
+  });
+
+  $('#btn-to-jar').addEventListener('click', function(){
+    goToScreen('screen-jar');
+  });
+
+  /* ============================================================
+     6. STAR JAR
+     ============================================================ */
+  var jarMessages = [
+    "You deserve countless reasons to smile. 🤍",
+    "I hope life always gives you beautiful little moments. ✨",
+    "Keep being the wonderful person you are. 🌷",
+    "May your days always have a little extra happiness. 💖",
+    "Wishing you a year full of peaceful days and beautiful memories. 🕊️",
+    "Never stop smiling that beautiful smile. ✨",
+    "May all the good things you deserve find their way to you. 🤍",
+    "Here’s to another year of happiness, laughter and wonderful moments. 🎀"
+  ];
+  var lastJarIndex = -1;
+
+  function randomJarMessage(){
+    var idx;
+    do{
+      idx = Math.floor(Math.random()*jarMessages.length);
+    } while(idx === lastJarIndex && jarMessages.length > 1);
+    lastJarIndex = idx;
+    return jarMessages[idx];
+  }
+
+  $('#jar-button').addEventListener('click', function(e){
+    var msgEl = $('#jar-message');
+    msgEl.classList.remove('pop');
+    void msgEl.offsetWidth;
+    msgEl.textContent = randomJarMessage();
+    msgEl.classList.add('pop');
+
+    // floating stars
+    if(!prefersReducedMotion){
+      var stage = $('.jar-stage');
+      for(var i=0;i<4;i++){
+        var star = document.createElement('span');
+        star.className = 'floating-star';
+        star.textContent = '⭐';
+        star.style.left = (30 + Math.random()*40) + '%';
+        star.style.bottom = (30 + Math.random()*20) + '%';
+        star.style.animationDelay = (i*0.08) + 's';
+        stage.appendChild(star);
+        (function(el){ setTimeout(function(){ el.remove(); }, 1600); })(star);
+      }
+    }
+  });
+
+  $('#btn-to-key').addEventListener('click', function(){
+    goToScreen('screen-key');
+  });
+
+  /* ============================================================
+     7. GOLDEN KEY
+     ============================================================ */
+  $('#btn-unlock-key').addEventListener('click', function(btnEvent){
+    var keyIcon = $('#key-icon');
+    var keyStage = $('#key-stage');
+    var btn = $('#btn-unlock-key');
+    btn.disabled = true;
+    keyIcon.classList.add('turning');
+    keyStage.classList.add('unlocked');
+
+    var rect = keyStage.getBoundingClientRect();
+    burstSparklesAt(document.getElementById('screen-key'),
+      rect.left + rect.width/2, rect.top + rect.height/2, 10);
+
+    setTimeout(function(){
+      goToScreen('screen-cake');
+    }, 1200);
+  });
+
+  /* ============================================================
+     8. CAKE
+     ============================================================ */
+  var candleState = {1:false,2:false,3:false,4:false,5:false};
+
+  function spawnConfetti(container, count){
+    if(!container || prefersReducedMotion) return;
+    var colors = ['#C9A468', '#E6CFA0', '#F3DFE1', '#FFFFFF', '#A9824A'];
+    var rect = container.getBoundingClientRect();
+    for(var i=0;i<count;i++){
+      var piece = document.createElement('span');
+      piece.className = 'confetti-piece';
+      piece.style.left = (Math.random()*100) + '%';
+      piece.style.background = colors[Math.floor(Math.random()*colors.length)];
+      piece.style.animationDuration = (0.9 + Math.random()*0.8) + 's';
+      piece.style.animationDelay = (Math.random()*0.3) + 's';
+      container.appendChild(piece);
+      (function(el){ setTimeout(function(){ el.remove(); }, 2200); })(piece);
+    }
+  }
+
+  function checkAllCandlesBlown(){
+    var allBlown = Object.keys(candleState).every(function(k){ return candleState[k]; });
+    if(allBlown){
+      $('#cake-caption').textContent = "";
+      $('#cake-headline').textContent = "Happy Birthday, Eve Di! 🎂💖";
+      var area = $('#cake-message-area');
+      var p = document.createElement('p');
+      p.className = 'gift-message-card';
+      p.style.margin = '0.8rem auto 0';
+      p.style.maxWidth = '22rem';
+      p.textContent = "May all your wishes come true. ✨";
+      area.appendChild(p);
+
+      spawnConfetti($('#cake-stage'), 24);
+
+      setTimeout(function(){
+        $('#btn-to-final-envelope').style.display = 'inline-block';
+      }, 500);
+    }
+  }
+
+  $all('.candle').forEach(function(candle){
+    candle.addEventListener('click', function(){
+      var num = candle.getAttribute('data-candle');
+      if(candleState[num]) return;
+      candleState[num] = true;
+      candle.classList.add('blown');
+      checkAllCandlesBlown();
+    });
+  });
+
+  $('#btn-to-final-envelope').addEventListener('click', function(){
+    goToScreen('screen-final-envelope');
+  });
+
+  /* ============================================================
+     9. FINAL ENVELOPE
+     ============================================================ */
+  $('#final-envelope').addEventListener('click', function(){
+    var env = $('#final-envelope');
+    if(env.classList.contains('opened')) {
+      goToScreen('screen-final-letter');
+      return;
+    }
+    env.classList.add('opened');
+    var rect = env.getBoundingClientRect();
+    burstSparklesAt(document.getElementById('screen-final-envelope'),
+      rect.left + rect.width/2, rect.top, 8);
+
+    setTimeout(function(){
+      goToScreen('screen-final-letter');
+    }, 1100);
+  });
+
+  /* ============================================================
+     11. FINAL SCREEN
+     ============================================================ */
+  $('#btn-to-final-screen').addEventListener('click', function(){
+    goToScreen('screen-final');
+    spawnFinalParticles();
+  });
+
+  function spawnFinalParticles(){
+    var container = $('#final-particles');
+    if(!container) return;
+    container.innerHTML = '';
+    if(prefersReducedMotion) return;
+    var leaves = ['✦','❁','⁘','✧'];
+    for(var i=0;i<10;i++){
+      var leaf = document.createElement('span');
+      leaf.className = 'ambient-leaf';
+      leaf.textContent = leaves[Math.floor(Math.random()*leaves.length)];
+      leaf.style.left = (Math.random()*100) + '%';
+      leaf.style.animationDuration = (7 + Math.random()*6) + 's';
+      leaf.style.animationDelay = (Math.random()*5) + 's';
+      leaf.style.fontSize = (10 + Math.random()*8) + 'px';
+      container.appendChild(leaf);
+    }
+  }
+
+  /* ============================================================
+     REPLAY
+     ============================================================ */
+  $('#btn-replay').addEventListener('click', function(){
+    // reset all state
+    mainGiftOpened = false;
+    mainGiftBox.classList.remove('opened');
+    $('#main-gift-caption').textContent = 'Tap the box to open it';
+
+    Object.keys(miniGiftOpenedState).forEach(function(k){ miniGiftOpenedState[k] = false; });
+    $all('.mini-gift-btn').forEach(function(b){ b.classList.remove('opened'); });
+    $all('.mini-gift').forEach(function(w){ w.classList.remove('done'); });
+    $('#mini-gift-message-area').innerHTML = '';
+    $('#mini-gift-progress').textContent = '';
+    $('#btn-to-envelopes').style.display = 'none';
+
+    Object.keys(envelopeOpenedState).forEach(function(k){ envelopeOpenedState[k] = false; });
+    $all('.flip-card[data-envelope]').forEach(function(c){ c.classList.remove('flipped'); });
+    $all('.flip-note-text').forEach(function(n){ n.textContent = ''; });
+    $('#btn-to-jar').style.display = 'none';
+
+    $('#jar-message').textContent = 'Tap to receive a little wish ✨';
+    lastJarIndex = -1;
+
+    $('#key-icon').classList.remove('turning');
+    $('#key-stage').classList.remove('unlocked');
+    $('#btn-unlock-key').disabled = false;
+
+    Object.keys(candleState).forEach(function(k){ candleState[k] = false; });
+    $all('.candle').forEach(function(c){ c.classList.remove('blown'); });
+    $('#cake-headline').textContent = 'Make a wish and tap the candles ✨';
+    $('#cake-caption').textContent = 'Tap each candle to blow it out';
+    $('#cake-message-area').innerHTML = '<p class="cake-caption" id="cake-caption">Tap each candle to blow it out</p>';
+    $('#btn-to-final-envelope').style.display = 'none';
+
+    $('#final-envelope').classList.remove('opened');
+
+    goToScreen('screen-opening');
+  });
+
+})();
+</script>
+</body>
+</html>
